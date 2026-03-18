@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MailShield AI — Reply to Sales Emails in Seconds</title>
+<meta name="description" content="Stop dreading sales emails. MailShield AI generates polished, professional replies in seconds. One-time purchase. No subscription. Bring your own API key.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black: #0a0a0b;
+  --white: #f4f3ef;
+  --gray: #888580;
+  --border: #222220;
+  --accent: #c8f060;
+  --accent-dim: #8aac30;
+  --surface: #111110;
+  --mono: 'DM Mono', monospace;
+  --serif: 'Instrument Serif', serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 16px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: #0a0a0bcc;
+  backdrop-filter: blur(12px);
+}
+
+.nav-logo { font-family: var(--serif); font-size: 18px; font-style: italic; color: var(--accent); letter-spacing: -0.3px; }
+.nav-brand { font-size: 11px; color: var(--gray); letter-spacing: 1.5px; text-transform: uppercase; }
+
+.nav-cta {
+  background: var(--accent); color: var(--black);
+  padding: 8px 20px; border-radius: 4px;
+  font-family: var(--mono); font-size: 12px; font-weight: 500;
+  text-decoration: none; letter-spacing: 0.3px;
+  transition: background .15s;
+}
+.nav-cta:hover { background: #d8ff70; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 120px 40px 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, #c8f06015 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 4px 12px; border-radius: 100px;
+  font-size: 11px; color: var(--gray); letter-spacing: 0.5px;
+  margin-bottom: 32px;
+}
+.hero-tag span { color: var(--accent); }
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(42px, 7vw, 80px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+  max-width: 800px;
+  margin-bottom: 24px;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-sub {
+  font-size: 15px;
+  color: var(--gray);
+  max-width: 480px;
+  line-height: 1.7;
+  margin-bottom: 48px;
+}
+
+.hero-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: center; }
+
+.btn-buy {
+  background: var(--accent); color: var(--black);
+  padding: 14px 32px; border-radius: 4px;
+  font-family: var(--mono); font-size: 13px; font-weight: 500;
+  text-decoration: none; letter-spacing: 0.3px;
+  transition: background .15s, transform .1s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-buy:hover { background: #d8ff70; transform: translateY(-1px); }
+
+.btn-ghost {
+  color: var(--gray); font-size: 12px; text-decoration: none;
+  padding: 14px 20px; border: 1px solid var(--border); border-radius: 4px;
+  transition: color .15s, border-color .15s;
+}
+.btn-ghost:hover { color: var(--white); border-color: #444; }
+
+.hero-price {
+  margin-top: 20px;
+  font-size: 11px; color: var(--gray); letter-spacing: 0.5px;
+}
+.hero-price strong { color: var(--white); }
+
+/* ── DEMO MOCKUP ── */
+.demo-wrap {
+  width: 100%; max-width: 720px;
+  margin: 64px auto 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.demo-bar {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 8px;
+}
+.demo-dot { width: 10px; height: 10px; border-radius: 50%; }
+.demo-body { padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.demo-col { display: flex; flex-direction: column; gap: 8px; }
+.demo-label { font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gray); }
+.demo-box {
+  background: #0e0e0f; border: 1px solid var(--border);
+  border-radius: 6px; padding: 12px; font-size: 11px; color: #888580; line-height: 1.6;
+}
+.demo-box.output { color: var(--white); border-color: #2a2a2e; }
+
+.demo-tone-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.demo-tone {
+  padding: 4px 10px; border-radius: 3px; font-size: 10px;
+  background: #1e1e21; border: 1px solid var(--border); color: var(--gray);
+}
+.demo-tone.active { border-color: var(--accent); color: var(--accent); background: #c8f06010; }
+
+.demo-generate {
+  margin-top: 4px; padding: 8px;
+  background: var(--accent); color: var(--black);
+  border-radius: 4px; font-size: 11px; font-weight: 500;
+  text-align: center; font-family: var(--mono);
+}
+
+/* ── SECTIONS ── */
+section { padding: 96px 40px; max-width: 1000px; margin: 0 auto; }
+
+.section-tag {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 400; line-height: 1.15; letter-spacing: -0.5px;
+  margin-bottom: 16px;
+}
+
+.section-sub { color: var(--gray); font-size: 14px; max-width: 500px; line-height: 1.7; }
+
+/* ── HOW IT WORKS ── */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 48px; }
+
+.step {
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 28px 24px;
+}
+.step:first-child { border-radius: 8px 0 0 8px; }
+.step:last-child  { border-radius: 0 8px 8px 0; }
+
+.step-num {
+  font-size: 11px; letter-spacing: 1px; color: var(--accent);
+  margin-bottom: 16px; font-family: var(--mono);
+}
+.step-title { font-size: 14px; font-weight: 500; margin-bottom: 8px; }
+.step-desc { font-size: 12px; color: var(--gray); line-height: 1.6; }
+
+/* ── FEATURES ── */
+.features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; margin-top: 48px; }
+
+.feature {
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 28px; transition: border-color .2s;
+}
+.feature:hover { border-color: #333; }
+.feature:nth-child(1) { border-radius: 8px 0 0 0; }
+.feature:nth-child(2) { border-radius: 0 8px 0 0; }
+.feature:nth-child(3) { border-radius: 0 0 0 8px; }
+.feature:nth-child(4) { border-radius: 0 0 8px 0; }
+
+.feature-icon { font-size: 20px; margin-bottom: 14px; }
+.feature-title { font-size: 13px; font-weight: 500; margin-bottom: 8px; }
+.feature-desc { font-size: 12px; color: var(--gray); line-height: 1.6; }
+
+/* ── BYOK CALLOUT ── */
+.byok-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding: 28px 32px;
+  margin-top: 48px;
+  display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center;
+}
+.byok-label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.byok-text { font-size: 13px; color: var(--gray); line-height: 1.7; }
+.byok-text strong { color: var(--white); }
+
+/* ── FAQ ── */
+.faq-list { margin-top: 48px; display: flex; flex-direction: column; gap: 1px; }
+
+.faq-item {
+  background: var(--surface); border: 1px solid var(--border);
+  overflow: hidden;
+}
+.faq-item:first-child { border-radius: 8px 8px 0 0; }
+.faq-item:last-child  { border-radius: 0 0 8px 8px; }
+
+.faq-q {
+  padding: 18px 24px; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 13px; font-weight: 500; user-select: none;
+  transition: color .15s;
+}
+.faq-q:hover { color: var(--accent); }
+.faq-chevron { color: var(--gray); font-size: 12px; transition: transform .2s; }
+.faq-item.open .faq-chevron { transform: rotate(180deg); }
+.faq-a {
+  display: none; padding: 0 24px 18px;
+  font-size: 12px; color: var(--gray); line-height: 1.7;
+}
+.faq-item.open .faq-a { display: block; }
+
+/* ── PRICING ── */
+.pricing-card {
+  max-width: 400px; margin: 48px auto 0;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; overflow: hidden; text-align: center;
+}
+.pricing-top { padding: 40px 32px 32px; border-bottom: 1px solid var(--border); }
+.pricing-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); margin-bottom: 16px; }
+.pricing-price { font-family: var(--serif); font-size: 64px; font-weight: 400; letter-spacing: -2px; line-height: 1; }
+.pricing-price sup { font-size: 24px; vertical-align: super; font-family: var(--mono); }
+.pricing-once { font-size: 11px; color: var(--gray); margin-top: 8px; }
+.pricing-features { padding: 28px 32px; text-align: left; display: flex; flex-direction: column; gap: 10px; }
+.pricing-feat { font-size: 12px; color: var(--gray); display: flex; align-items: flex-start; gap: 10px; }
+.pricing-feat::before { content: '✓'; color: var(--accent); font-size: 12px; flex-shrink: 0; margin-top: 1px; }
+.pricing-bottom { padding: 24px 32px 32px; }
+.pricing-bottom .btn-buy { width: 100%; justify-content: center; font-size: 14px; padding: 16px; }
+.pricing-note { font-size: 10px; color: var(--gray); margin-top: 12px; line-height: 1.5; }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 40px;
+  display: flex; justify-content: space-between; align-items: center;
+  color: var(--gray); font-size: 11px;
+}
+
+/* ── DIVIDER ── */
+.divider { border: none; border-top: 1px solid var(--border); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.hero > * { animation: fadeUp .6s ease both; }
+.hero > *:nth-child(1) { animation-delay: .0s; }
+.hero > *:nth-child(2) { animation-delay: .1s; }
+.hero > *:nth-child(3) { animation-delay: .2s; }
+.hero > *:nth-child(4) { animation-delay: .3s; }
+.hero > *:nth-child(5) { animation-delay: .35s; }
+.hero > *:nth-child(6) { animation-delay: .4s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 680px) {
+  nav { padding: 14px 20px; }
+  .hero { padding: 100px 20px 60px; }
+  section { padding: 64px 20px; }
+  .steps { grid-template-columns: 1fr; }
+  .step:first-child { border-radius: 8px 8px 0 0; }
+  .step:last-child  { border-radius: 0 0 8px 8px; }
+  .features { grid-template-columns: 1fr; }
+  .feature:nth-child(1) { border-radius: 8px 8px 0 0; }
+  .feature:nth-child(2) { border-radius: 0; }
+  .feature:nth-child(3) { border-radius: 0; }
+  .feature:nth-child(4) { border-radius: 0 0 8px 8px; }
+  .byok-box { grid-template-columns: 1fr; }
+  .demo-body { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 12px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div>
+    <div class="nav-logo">DraftZero</div>
+    <div class="nav-brand" style="margin-top:2px;">AI Tools for Professionals</div>
+  </div>
+  <a href="#pricing" class="nav-cta">Get MailShield — $29</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">⚡ <span>One-time purchase</span> &nbsp;·&nbsp; No subscription ever</div>
+
+  <h1>Stop <em>dreading</em><br>sales emails.</h1>
+
+  <p class="hero-sub">
+    Paste any sales email, pick a tone, and get a polished professional reply in seconds. Built-in contact history. Runs entirely in your browser.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#pricing" class="btn-buy">Get MailShield AI →</a>
+    <a href="#how" class="btn-ghost">See how it works</a>
+  </div>
+
+  <p class="hero-price"><strong>$29 once.</strong> Yours forever. No API costs on our end — you use your own key.</p>
+
+  <!-- DEMO SCREENSHOT -->
+  <div class="demo-wrap" style="padding:0;overflow:hidden;">
+    <div class="demo-bar">
+      <div class="demo-dot" style="background:#f06060;"></div>
+      <div class="demo-dot" style="background:#f0a060;"></div>
+      <div class="demo-dot" style="background:#c8f060;"></div>
+      <span style="font-size:10px;color:#444;margin-left:8px;">mailshield.html</span>
+    </div>
+    <img src="screenshot.png" alt="MailShield AI screenshot" style="width:100%;display:block;border-top:1px solid #222220;">
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-tag">How it works</div>
+  <h2 class="section-title">Three steps.<br>Done in under a minute.</h2>
+  <p class="section-sub">No accounts. No cloud sync. No monthly fees. Just open the file and go.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01 —</div>
+      <div class="step-title">Paste the email</div>
+      <div class="step-desc">Copy the sales email you received and paste it into MailShield. Add the sender's name and company to start tracking them.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02 —</div>
+      <div class="step-title">Choose your tone</div>
+      <div class="step-desc">Pick from four tones — or write your own custom instruction. "Politely decline but leave the door open" or whatever fits the situation.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03 —</div>
+      <div class="step-title">Copy and send</div>
+      <div class="step-desc">Hit Generate. Review the reply, click Copy, and paste it into your email client. The whole process takes under 60 seconds.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-tag">Features</div>
+  <h2 class="section-title">Everything you need.<br>Nothing you don't.</h2>
+
+  <div class="features">
+    <div class="feature">
+      <div class="feature-icon">🗂</div>
+      <div class="feature-title">Built-in contact history</div>
+      <div class="feature-desc">Save senders as contacts and track every interaction. See how many times you've replied and what tone you used last time.</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🎛</div>
+      <div class="feature-title">Custom tone instructions</div>
+      <div class="feature-desc">Beyond the four preset tones, type any instruction you want. "Sound skeptical but not rude" — the AI will follow it precisely.</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">📦</div>
+      <div class="feature-title">Single HTML file</div>
+      <div class="feature-desc">No installation. No server. Open the file in any browser and it works. Export your data as JSON anytime as a backup.</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🔑</div>
+      <div class="feature-title">Bring your own API key</div>
+      <div class="feature-desc">Works with OpenAI or Anthropic. Your key is kept in memory only — never written to disk. You control the costs directly.</div>
+    </div>
+  </div>
+
+  <div class="byok-box">
+    <div>
+      <div class="byok-label">About BYOK</div>
+      <p class="byok-text">
+        MailShield uses a <strong>Bring Your Own Key</strong> model. You sign up directly with <strong>OpenAI</strong> or <strong>Anthropic</strong>, get a free API key, and paste it into the tool. Typical usage costs <strong>less than $0.01 per reply</strong>. You pay them directly — we never touch your usage.
+      </p>
+    </div>
+    <div style="white-space:nowrap;font-size:11px;color:var(--gray);text-align:right;line-height:1.8;">
+      OpenAI GPT-4o mini<br>Anthropic Claude Haiku<br>≈ $0.001 / reply
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PRICING -->
+<section id="pricing" style="text-align:center;">
+  <div class="section-tag">Pricing</div>
+  <h2 class="section-title">One price.<br>Own it forever.</h2>
+  <p class="section-sub" style="margin:0 auto;">No subscription. No per-seat fees. No expiry date. Buy once and it's yours.</p>
+
+  <div class="pricing-card">
+    <div class="pricing-top">
+      <div class="pricing-label">MailShield AI</div>
+      <div class="pricing-price"><sup>$</sup>29</div>
+      <div class="pricing-once">one-time purchase · instant download</div>
+    </div>
+    <div class="pricing-features">
+      <div class="pricing-feat">Single HTML file — no install required</div>
+      <div class="pricing-feat">4 preset reply tones + custom tone input</div>
+      <div class="pricing-feat">Contact history with status tracking</div>
+      <div class="pricing-feat">Works with OpenAI and Anthropic keys</div>
+      <div class="pricing-feat">Local data storage — your data stays yours</div>
+      <div class="pricing-feat">JSON export / import for backup</div>
+      <div class="pricing-feat">All future updates included</div>
+    </div>
+    <div class="pricing-bottom">
+      <a href="LEMON_SQUEEZY_URL" class="btn-buy">Buy MailShield AI — $29 →</a>
+      <p class="pricing-note">Secure checkout via Lemon Squeezy. Delivered instantly after purchase.<br>Works on Mac, Windows, Linux — any modern browser.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-tag">FAQ</div>
+  <h2 class="section-title">Questions.</h2>
+
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Do I need to create an account? <span class="faq-chevron">▼</span></div>
+      <div class="faq-a">No account needed for MailShield itself. You will need an API key from either OpenAI (platform.openai.com) or Anthropic (console.anthropic.com) — both offer free tiers to get started.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How much does the API usage cost? <span class="faq-chevron">▼</span></div>
+      <div class="faq-a">Typical usage is less than $0.01 per reply with GPT-4o mini or Claude Haiku. For most people handling 5–20 sales emails a week, the monthly API cost is under $1. You control this directly through your OpenAI or Anthropic account.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Is my data safe? Where is it stored? <span class="faq-chevron">▼</span></div>
+      <div class="faq-a">All your contacts and history are stored in your browser's localStorage — on your own computer. Your API key is kept in memory only and is never written to disk. The only external connection is directly to OpenAI or Anthropic when you generate a reply.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">What if I lose my data? <span class="faq-chevron">▼</span></div>
+      <div class="faq-a">MailShield includes a JSON export/import feature. Export your data as a backup file anytime. If you clear your browser cache or switch browsers, just import it back.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Does it work on Mac and Windows? <span class="faq-chevron">▼</span></div>
+      <div class="faq-a">Yes. It's a plain HTML file that runs in any modern browser — Chrome, Firefox, Safari, Edge. No installation required on any platform.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">What's your refund policy? <span class="faq-chevron">▼</span></div>
+      <div class="faq-a">If MailShield doesn't work as described, contact us within 14 days for a full refund. No questions asked.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div style="font-family:'Instrument Serif',serif;font-style:italic;color:#c8f060;font-size:15px;">DraftZero</div>
+    <div style="margin-top:2px;">Independent software tools.</div>
+  </div>
+  <div style="text-align:right;">
+    © 2025 DraftZero · All rights reserved
+  </div>
+</footer>
+
+<script>
+function toggleFaq(el) {
+  var item = el.parentElement;
+  item.classList.toggle('open');
+}
+</script>
+</body>
+</html>
